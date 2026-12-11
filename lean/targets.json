@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054735-DE7B-StableExceptionSetMaximumAtPowersOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer exponent $m\\ge 2$, let $B^m$ be the finite set of stable positive exception offsets defined below. Write $a_m=\\max B^m$ and $b_m=|B^m|$. Benfield and Lippard conjecture that for every integer $k\\ge 1$,\n$$\na_{2^k}=2b_{2^k}-1.\n$$",
+          "title": "Benfield–Lippard conjecture on the largest stable exception for power-of-two exponents",
+          "value": "The conjecture asks for an exact relation between the largest eventually missing offset and the number of such offsets for every exponent that is a power of two and is at least two."
+        },
+        "zh": {
+          "statement": "对每个整数指数 $m\\ge 2$，令 $B^m$ 为下文定义的有限稳定正例外偏移集合。记 $a_m=\\max B^m$、$b_m=|B^m|$。Benfield 和 Lippard 猜想，对每个整数 $k\\ge 1$，都有\n$$\na_{2^k}=2b_{2^k}-1.\n$$",
+          "title": "二的幂指数下稳定例外集的最大元猜想",
+          "value": "猜想要求对每个至少为二的二的幂指数，确定稳定例外偏移最大元与例外偏移总数之间的精确关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "Conjecture Ten dot One, Section Ten, subsection One, printed page ten.",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard posed this conjecture. The paper credits A. A. Zenkin with the fixed-length finiteness theorem that underlies stabilization.",
+        "revision": "993c7f3b21736ba917b12d53ec3f91d2c83e0d0c",
+        "sha256": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44"
+      },
+      "state": "preparing",
+      "target_digest": "e6b699822d46dba54e4b3f6bb5c0a445af095f9d0b5805ac9049a47513b49555"
+    }
+  }
 }
