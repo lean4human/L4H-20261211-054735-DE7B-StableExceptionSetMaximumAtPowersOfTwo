@@ -24,6 +24,30 @@
           "value": "猜想要求对每个至少为二的二的幂指数，确定稳定例外偏移最大元与例外偏移总数之间的精确关系。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one gives exponent two and the Table Two identity thirteen equals twice seven minus one. Unit bases realize zero offset, which is excluded. Offset one is missing at every eligible positive length, so the finite stable set is nonempty.",
+        "correspondence": {
+          "conclusion": "For every eligible exponent the greatest element of its stable set is exactly twice the cardinality of that set minus one.",
+          "correspondence": "The target uses natural numbers with the source bounds, finite sets, a length-indexed function with positive values, a negated exact sum representation, eventual extensional set equality, and IsGreatest with natural set cardinality.",
+          "definitions": "The original positive shifted missing-offset sets arise from exact-length sums of positive integer powers. The stable set is the full eventual set, and the two sequences are its greatest element and finite cardinality.",
+          "hypotheses": "The exponent is a power of two at least two. Lengths and bases are positive integers, repetitions are allowed, and missing offsets are strictly positive. The eventual threshold for each exponent is positive.",
+          "reviewer": "site-review-MijjSolqp50Ft0cTeFsxudNFF1sCUoI8qqlUKar45LQ",
+          "scope": "The target covers the entire original Conjecture Ten dot One. Conjecture Ten dot Two concerns reflection and is explicitly stated to imply it. Conjecture Ten dot Five is the separate oscillation question.",
+          "source_statement": "Conjecture Ten dot One on printed page ten asserts the precise identity between the maximum and count of stable positive exception offsets at every eligible power-of-two exponent."
+        },
+        "dependencies": "The exact representation definition and Zenkin finiteness theorem are on page two. The stable set definition and descending inclusion are on page eleven. Page ten gives the maximum and cardinality sequences, the numerical instances, and the conjectured identity.",
+        "domains": "All quantities are natural numbers subject to the source restrictions on positive length, positive bases, positive offsets, and exponents at least two. The universal index is positive and ranges over all admissible powers of two.",
+        "evidence": {
+          "audit_sha256": "2bbea5e211d5b4a147807ef23df935d165c9ac3e0a2d0d1378002ad5ea6d7844",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b81a65517c5aa4e36fe2b747081d6f6d6d1a3f6c9e70f0c2137e07c48eea7e1"
+        },
+        "nonvacuity": "The decreasing positive-offset sets eventually stabilize by fixed-length finiteness and inclusion. A set satisfying all sufficiently large length equalities is unique. The maximum exists for the resulting nonempty finite set, and its cardinality is positive.",
+        "preparer": "site-publication-993c7f3b21736ba917b12d53ec3f91d2c83e0d0c",
+        "reviewer": "site-review-MijjSolqp50Ft0cTeFsxudNFF1sCUoI8qqlUKar45LQ",
+        "source_sha256": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44",
+        "target_digest": "e6b699822d46dba54e4b3f6bb5c0a445af095f9d0b5805ac9049a47513b49555"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "993c7f3b21736ba917b12d53ec3f91d2c83e0d0c",
         "sha256": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6b699822d46dba54e4b3f6bb5c0a445af095f9d0b5805ac9049a47513b49555"
     }
   }
