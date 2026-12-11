@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Benfield and Lippard conjecture that for every integer $k\\ge 1$,",
+      "id": "exponent-domain",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer exponent $m\\ge 2$, let $B^m$ be the finite set of stable positive exception offsets defined below.",
+      "id": "finite-set",
+      "lean_fragment": "∃ B : Set ℕ,\n      B.Finite ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $j$, define the set of positive offsets at length $j$ by\n$$\nE_{j,m}=\\left\\{s\\in\\mathbb Z_{>0}\\ \\middle|\\ \\nexists (x_1,\\ldots,x_j)\\in(\\mathbb Z_{>0})^j,\\quad j+s=\\sum_{i=1}^{j}x_i^m\\right\\}.\n$$",
+      "id": "exact-positive-representation",
+      "lean_fragment": "B = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧\n            j + s = Finset.sum Finset.univ (fun i : Fin j => f i ^ (2 ^ k)))})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $B^m$ is the full eventual value of $E_{j,m}$. For each exponent $m\\ge 2$, there is a positive integer $J_m$ such that $E_{j,m}=B^m$ for every $j\\ge J_m$.",
+      "id": "eventual-full-set",
+      "lean_fragment": "(∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧\n            j + s = Finset.sum Finset.univ (fun i : Fin j => f i ^ (2 ^ k)))})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a_m=\\max B^m$ and $b_m=|B^m|$. Benfield and Lippard conjecture that for every integer $k\\ge 1$,\n$$\na_{2^k}=2b_{2^k}-1.\n$$",
+      "id": "greatest-element-and-cardinality",
+      "lean_fragment": "∃ a : ℕ, IsGreatest B a ∧ a = 2 * B.ncard - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-993c7f3b21736ba917b12d53ec3f91d2c83e0d0c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether, for every exponent that is a power of two and at least two, the largest permanent positive missing offset equals twice the number of such offsets minus one. It formalizes this exact identity using the full eventual exception set.",
+      "credit": "Brennan Benfield and Oliver Lippard posed the conjecture in the March 2025 revision of Integers that are not the sum of positive powers, in Conjecture Ten dot One on printed page ten. They credit A. A. Zenkin with the fixed-length finiteness result stated as Theorem One dot One.",
+      "motivation": "In the generalized Waring problem one studies which positive integers cannot be represented with an exact number of positive powers. Once the shifted exception set stabilizes, its largest element and its cardinality measure the extent and the number of permanent gaps.",
+      "statement": "For each integer exponent $m\\ge 2$, let $B^m$ be the finite set of stable positive exception offsets defined below. Write $a_m=\\max B^m$ and $b_m=|B^m|$. Benfield and Lippard conjecture that for every integer $k\\ge 1$,\n$$\na_{2^k}=2b_{2^k}-1.\n$$",
+      "title": "Benfield–Lippard conjecture on the largest stable exception for power-of-two exponents"
+    },
+    "zh": {
+      "contribution": "该命题要求对每个至少为二的二的幂指数，证明或否证稳定正例外偏移的最大元等于例外偏移总数的两倍减一。形式化目标使用完整的最终稳定集合表达这一精确等式。",
+      "credit": "Brennan Benfield 与 Oliver Lippard 在论文《Integers that are not the sum of positive powers》的二〇二五年三月修订版印刷页第十页提出猜想十点一。论文定理一点一将固定项数下的最终有限性结果归功于 A. A. Zenkin。",
+      "motivation": "广义华林问题研究哪些正整数不能表示为恰好给定项数的正整数幂之和。当平移后的例外集合最终稳定时，最大例外偏移与例外总数分别刻画永久缺失位置的范围和数量。",
+      "statement": "对每个整数指数 $m\\ge 2$，令 $B^m$ 为下文定义的有限稳定正例外偏移集合。记 $a_m=\\max B^m$、$b_m=|B^m|$。Benfield 和 Lippard 猜想，对每个整数 $k\\ge 1$，都有\n$$\na_{2^k}=2b_{2^k}-1.\n$$",
+      "title": "二的幂指数下稳定例外集的最大元猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054735-DE7B-StableExceptionSetMaximumAtPowersOfTwo",
+  "review_scope": {
+    "boundary_cases": "Index one gives exponent two and the Table Two identity thirteen equals twice seven minus one. Unit bases realize zero offset, which is excluded. Offset one is missing at every eligible positive length, so the finite stable set is nonempty.",
+    "correspondence": {
+      "conclusion": "For every eligible exponent the greatest element of its stable set is exactly twice the cardinality of that set minus one.",
+      "correspondence": "The target uses natural numbers with the source bounds, finite sets, a length-indexed function with positive values, a negated exact sum representation, eventual extensional set equality, and IsGreatest with natural set cardinality.",
+      "definitions": "The original positive shifted missing-offset sets arise from exact-length sums of positive integer powers. The stable set is the full eventual set, and the two sequences are its greatest element and finite cardinality.",
+      "hypotheses": "The exponent is a power of two at least two. Lengths and bases are positive integers, repetitions are allowed, and missing offsets are strictly positive. The eventual threshold for each exponent is positive.",
+      "reviewer": "site-review-MijjSolqp50Ft0cTeFsxudNFF1sCUoI8qqlUKar45LQ",
+      "scope": "The target covers the entire original Conjecture Ten dot One. Conjecture Ten dot Two concerns reflection and is explicitly stated to imply it. Conjecture Ten dot Five is the separate oscillation question.",
+      "source_statement": "Conjecture Ten dot One on printed page ten asserts the precise identity between the maximum and count of stable positive exception offsets at every eligible power-of-two exponent."
+    },
+    "dependencies": "The exact representation definition and Zenkin finiteness theorem are on page two. The stable set definition and descending inclusion are on page eleven. Page ten gives the maximum and cardinality sequences, the numerical instances, and the conjectured identity.",
+    "domains": "All quantities are natural numbers subject to the source restrictions on positive length, positive bases, positive offsets, and exponents at least two. The universal index is positive and ranges over all admissible powers of two.",
+    "nonvacuity": "The decreasing positive-offset sets eventually stabilize by fixed-length finiteness and inclusion. A set satisfying all sufficiently large length equalities is unique. The maximum exists for the resulting nonempty finite set, and its cardinality is positive.",
+    "preparer": "site-publication-993c7f3b21736ba917b12d53ec3f91d2c83e0d0c",
+    "reviewer": "site-review-MijjSolqp50Ft0cTeFsxudNFF1sCUoI8qqlUKar45LQ",
+    "source_sha256": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44",
+    "target_digest": "e6b699822d46dba54e4b3f6bb5c0a445af095f9d0b5805ac9049a47513b49555"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "Conjecture Ten dot One, Section Ten, subsection One, printed page ten.",
+    "path": "README.md",
+    "prior_credit": "Brennan Benfield and Oliver Lippard posed this conjecture. The paper credits A. A. Zenkin with the fixed-length finiteness theorem that underlies stabilization.",
+    "revision": "993c7f3b21736ba917b12d53ec3f91d2c83e0d0c",
+    "sha256": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44"
+  },
+  "source_digest": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44",
+  "sources": {
+    "README.md": {
+      "sha256": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    ∃ B : Set ℕ,\n      B.Finite ∧\n      (∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧\n            j + s = Finset.sum Finset.univ (fun i : Fin j => f i ^ (2 ^ k)))}) ∧\n      ∃ a : ℕ, IsGreatest B a ∧ a = 2 * B.ncard - 1\n",
+    "state": "preparing",
+    "target_digest": "e6b699822d46dba54e4b3f6bb5c0a445af095f9d0b5805ac9049a47513b49555"
+  },
+  "target_id": "proposition"
+}

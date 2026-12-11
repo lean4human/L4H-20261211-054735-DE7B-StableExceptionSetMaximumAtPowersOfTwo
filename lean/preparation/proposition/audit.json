@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the exponent is two, and Table Two lists maximum thirteen and count seven. Index zero would give exponent one outside the defined sequences.",
+      "clause": "exponent-domain",
+      "conclusion": "Every eligible index must satisfy the finite-set, stabilization and greatest-element equality obligations at its corresponding exponent.",
+      "definitions": "The source defines its two sequences for exponents at least two. In the target the index k parametrizes exactly those exponents that are powers of two.",
+      "dependencies": "Page ten subsection one defines the domain and states the conjecture. Page two credits Zenkin with eventual fixed-length finiteness.",
+      "hypotheses": "The lower bound is inside the universal quantification. For each qualifying index the power of two is at least two, so the stabilization definition applies.",
+      "nonvacuity": "There are infinitely many eligible natural indices, and even the first one has a nonempty finite stable exception set in Table Two.",
+      "quantifiers": "The universal natural index starts at one, translating all integer indices giving a power of two within the source exponent domain.",
+      "scope_and_credit": "Brennan Benfield and Oliver Lippard state this universal equality as their own Conjecture Ten dot One in the cited March 2025 revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness consists only of positive offsets because the exact set equality excludes zero. The missing offset one guarantees that the set is nonempty.",
+      "clause": "finite-set",
+      "conclusion": "The finite witness must satisfy stabilization and the greatest-element equality simultaneously for the same exponent.",
+      "definitions": "Set finiteness matches the stable set B defined by the descending positive missing-offset sets on page eleven. Natural cardinality is well defined for this finite set.",
+      "dependencies": "Theorem One dot One on page two and the opening of subsection Two with Theorem Ten dot Nine on page eleven establish the prerequisites for the stable set.",
+      "hypotheses": "Finiteness follows in the source setting from Zenkin’s eventual fixed-length cofiniteness and descending inclusion under padding by the unit power.",
+      "nonvacuity": "Taking any sufficiently large length gives a finite exception set, and the decreasing chain has a finite eventual value by the source finiteness and inclusion facts.",
+      "quantifiers": "For each eligible power of two the target existentially quantifies a finite set of natural positive offsets and imposes the full eventual-set condition.",
+      "scope_and_credit": "This finiteness is background for the Benfield and Lippard conjecture, with Zenkin credited for the fixed-length cofiniteness theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero offset is excluded and is represented by all unit bases. Offset one cannot be represented because any base at least two increases the total by at least three.",
+      "clause": "exact-positive-representation",
+      "conclusion": "The target equates the stable set to exactly those positive offsets for which the specified representation does not exist at every length in the stable tail.",
+      "definitions": "A function on Fin j has exactly j entries. Its values are natural positive bases, and their powers are summed over all entries, so repeated bases are allowed.",
+      "dependencies": "Page two defines the original fixed-length positive-power representations. Page eleven shifts missing integers strictly above the length down by that length.",
+      "hypotheses": "The offset must be strictly positive, every base must be strictly positive, and the total must equal the length plus the offset. There are no distinctness conditions.",
+      "nonvacuity": "There are both actual representations and actual missing offsets in this domain, including the unit-base representation and the missing offset one.",
+      "quantifiers": "For a fixed exponent and length, every natural offset is tested for membership. The negated existence ranges over all functions on the finite index type of that length.",
+      "scope_and_credit": "The notation E in the frozen manuscript names the full shifted set used by Benfield and Lippard. It keeps their stable part and residual part distinct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold length itself is included. Length zero is excluded. Missing integers smaller than the length and the zero offset do not enter the stable set.",
+      "clause": "eventual-full-set",
+      "conclusion": "The conjunction forces eventual equality of the full sets. Any two purported stable sets for the same exponent coincide by taking a length beyond both thresholds.",
+      "definitions": "The stable set is the full eventual value of the positive-offset sets. Equality is extensional and the same set occurs in every length in the tail.",
+      "dependencies": "The opening paragraph of subsection Two on page eleven explicitly defines the stable set by eventual constancy, following the inclusion proved in Theorem Ten dot Nine.",
+      "hypotheses": "The threshold is positive and may depend on the exponent. Padding a representation with a unit power keeps the shifted offset unchanged, giving descending inclusion.",
+      "nonvacuity": "The source finiteness theorem and descending inclusion ensure a stable finite value exists, so the equality cannot be satisfied by arbitrarily choosing an unrelated set.",
+      "quantifiers": "The positive length threshold is chosen after the exponent and set. Every natural length at or beyond the chosen threshold must yield precisely that set.",
+      "scope_and_credit": "This definition is credited to the source authors with Zenkin’s preceding finiteness result acknowledged. It captures their stable set for use in the separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table Two reports maximum thirteen and cardinality seven for exponent two, maximum 2641 and count 1321 for exponent four, and maximum 1890241 and count 945121 for exponent eight.",
+      "clause": "greatest-element-and-cardinality",
+      "conclusion": "The asserted equality has the largest missing offset equal to twice the stable count minus one. Both occurrences of the original subscript are the full power-of-two exponent.",
+      "definitions": "IsGreatest asserts membership and domination of all members. Natural set cardinality counts members of the finite witness, corresponding to the maximum and size sequences.",
+      "dependencies": "The source definitions and Table Two on page ten support the meaning of maximum and cardinality. Theorem Ten dot Nine underlies the stable-set construction.",
+      "hypotheses": "The finite stable set is nonempty because offset one is impossible at every positive length for exponent at least two. Thus subtraction by one is ordinary natural subtraction here.",
+      "nonvacuity": "The membership part of IsGreatest prevents an arbitrary bound from serving as a maximum. Positive cardinality prevents truncation of the intended subtraction.",
+      "quantifiers": "For each eligible exponent, the existential greatest element belongs to the same finite set fixed by the stabilization condition and satisfies the exact cardinality identity.",
+      "scope_and_credit": "This is exactly Benfield and Lippard Conjecture Ten dot One. The separate Conjecture Ten dot Five about oscillation has a different conclusion and its proof covers that other question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b81a65517c5aa4e36fe2b747081d6f6d6d1a3f6c9e70f0c2137e07c48eea7e1",
+  "repository": "lean4human/L4H-20261211-054735-DE7B-StableExceptionSetMaximumAtPowersOfTwo",
+  "reviewer_operation": "site-review-MijjSolqp50Ft0cTeFsxudNFF1sCUoI8qqlUKar45LQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover the entire universal identity posed as Conjecture Ten dot One on printed page ten of Benfield and Lippard’s cited revision. The opening of subsection One defines the maximum and count for exponents at least two. Page two defines exact-length positive integer powers and attributes eventual fixed-length finiteness to Zenkin. Page eleven defines the stable set as the entire eventual value of the positive shifted missing integers and states the descending inclusion. The target translates all these conditions with positive indices, finite sets, positive function values, negative existence of the exact sum, eventual equality for every length in the tail, an actual greatest member and the exact count identity. Offset one guarantees nonemptiness and ordinary subtraction. The original paper separately states Conjectures Ten dot Two through Ten dot Six and gives no general proof or disproof of the selected equality in the cited version. Both translations preserve the full scope.",
+  "source_digest": "67c99b827c1479efb833349f2fc0cb2cee305992be6fe0a1b6f0afe47471fe44",
+  "target_id": "proposition"
+}
